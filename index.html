@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>조성광 · Android Developer Portfolio</title>
+<meta name="description" content="AOSP 기기 앱과 Android 모바일 앱을 만드는 6년 8개월 차 Android 개발자 조성광의 포트폴리오">
+<meta property="og:title" content="조성광 · Android Developer Portfolio">
+<meta property="og:description" content="기기와 맞닿은 Android 앱을 혼자 끝까지 만드는 개발자">
+<meta property="og:image" content="assets/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #17202B; --body: #46505E; --paper: #F6F4EE; --paper2: #ECE8DD;
+    --card: #FFFDF8; --line: #D9D4C7; --accent: #1F7A63; --accent-soft: #DCEDE6;
+    --night: #16202A; --night-text: #EEF1EC; --night-body: #B9C6C1; --mint: #7FD1B9;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: 'Noto Sans KR', system-ui, sans-serif; color: var(--ink); background: var(--paper); line-height: 1.6; font-size: 17px; }
+  a { color: var(--accent); }
+  img { max-width: 100%; display: block; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(246,244,238,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  nav .wrap { display: flex; gap: 20px; align-items: center; height: 56px; overflow-x: auto; white-space: nowrap; }
+  nav a { color: var(--body); text-decoration: none; font-size: 15px; }
+  nav a.brand { font-weight: 700; color: var(--ink); margin-right: auto; }
+  section { padding: 72px 0; }
+  section.alt { background: var(--paper2); }
+  .eyebrow { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-weight: 700; letter-spacing: .14em; font-size: 13px; color: var(--accent); margin: 0 0 8px; }
+  h1, h2, h3 { margin: 0; line-height: 1.25; }
+  h2 { font-size: clamp(26px, 4vw, 36px); margin-bottom: 28px; }
+  h3 { font-size: 20px; margin-bottom: 6px; }
+  p { margin: 0 0 12px; color: var(--body); }
+  .hero { background: var(--night); color: var(--night-text); padding: 96px 0 88px; }
+  .hero .grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 48px; align-items: center; }
+  .hero h1 { font-size: clamp(44px, 8vw, 72px); font-weight: 900; color: #F3F1EA; }
+  .hero .lead { font-size: clamp(20px, 2.6vw, 26px); color: #F3F1EA; margin: 12px 0 24px; font-weight: 500; }
+  .hero .eyebrow { color: var(--mint); }
+  .hero img { border-radius: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; padding: 0; list-style: none; }
+  .tags li { background: var(--accent-soft); color: #165B4A; border-radius: 999px; padding: 4px 12px; font-size: 14px; }
+  .hero .tags li { background: #24323D; color: var(--mint); }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 10px; text-decoration: none; font-weight: 700; font-size: 15px; }
+  .btn.primary { background: var(--mint); color: var(--night); }
+  .btn.ghost { border: 1px solid #3A4A55; color: var(--night-text); }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 140px 1fr; gap: 16px; border-top: 1px solid var(--line); padding: 14px 0; }
+  .timeline li:last-child { border-bottom: 1px solid var(--line); }
+  .timeline .yr { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-weight: 700; color: var(--accent); }
+  .timeline b { display: block; color: var(--ink); }
+  .panel { background: var(--paper2); border-radius: 18px; padding: 24px 28px; }
+  .panel dt { font-weight: 700; color: var(--accent); margin-top: 12px; }
+  .panel dt:first-child { margin-top: 0; }
+  .panel dd { margin: 2px 0 0; color: var(--body); }
+  .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-bottom: 28px; padding: 0; list-style: none; counter-reset: s; }
+  .steps li { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px; counter-increment: s; }
+  .steps li::before { content: '0' counter(s); font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: var(--accent); display: block; }
+  .steps li.hl { background: var(--accent-soft); border-color: var(--accent); }
+  .steps b { display: block; font-size: 17px; }
+  .steps span { font-size: 14px; color: var(--body); }
+  .case { display: grid; grid-template-columns: 1.05fr 1fr; gap: 40px; align-items: start; }
+  .story { margin: 0; }
+  .story dt { font-weight: 700; color: var(--accent); }
+  .story dd { margin: 2px 0 14px; color: var(--body); }
+  .shots { display: grid; gap: 12px; }
+  .shots.two-up { grid-template-columns: 1fr 1fr; }
+  .shots.three-up { grid-template-columns: repeat(3, 1fr); }
+  .shots img { border-radius: 12px; background: #E3DFD3; width: 100%; height: auto; }
+  .cap { font-size: 14px; color: var(--body); margin-top: 6px; }
+  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .cards.c2 { grid-template-columns: 1fr 1fr; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; }
+  section.alt .card { background: #F8F6F0; }
+  .card .k { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-weight: 700; color: var(--accent); font-size: 13px; letter-spacing: .08em; }
+  .proof { color: var(--accent); font-weight: 500; font-size: 15px; }
+  .stat { font-family: 'Space Grotesk', 'Noto Sans KR', sans-serif; font-size: 56px; font-weight: 700; color: var(--accent); line-height: 1.1; margin: 16px 0 4px; }
+  .badges { display: flex; gap: 10px; flex-wrap: wrap; margin: 8px 0 16px; }
+  .badges span { font-weight: 700; background: var(--accent-soft); color: #165B4A; padding: 6px 14px; border-radius: 999px; }
+  ul.plain { padding-left: 20px; margin: 0 0 12px; color: var(--body); }
+  ul.plain li { margin-bottom: 6px; }
+  .phones { display: flex; gap: 10px; }
+  .phones img { width: 31%; border-radius: 12px; background: #E3DFD3; }
+  footer { background: var(--night); color: var(--night-body); padding: 56px 0; }
+  .card > img { width:100%; height:200px; object-fit:cover; }
+  .card > img.fit { object-fit:contain; }
+  #hardware .shots img { height:260px; object-fit:cover; }
+  footer p { color: var(--night-body); }
+  footer h2 { color: #F3F1EA; margin-bottom: 12px; }
+  footer a { color: var(--mint); }
+  @media (max-width: 860px) {
+    .hero .grid, .two, .case { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .cards, .cards.c2 { grid-template-columns: 1fr; }
+    .timeline li { grid-template-columns: 1fr; gap: 2px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">조성광</a>
+  <a href="#overview">한눈에 보기</a>
+  <a href="#ai">일하는 방식</a>
+  <a href="#webos">webOS 전환</a>
+  <a href="#launcher">런처</a>
+  <a href="#board">톡톡보드</a>
+  <a href="#projects">프로젝트</a>
+  <a href="#career">이전 경력</a>
+  <a href="#contact">연락처</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="wrap grid">
+    <div>
+      <p class="eyebrow">ANDROID DEVELOPER PORTFOLIO · 2026</p>
+      <h1>조성광</h1>
+      <p class="lead">기기와 맞닿은 Android 앱을<br>혼자 끝까지 만드는 개발자</p>
+      <ul class="tags">
+        <li>Android 6년 8개월</li><li>엘포박스 5개 프로젝트 단독</li><li>AI 에이전트 협업 개발</li><li>RF·펌웨어 출신</li>
+      </ul>
+      <div class="btns">
+        <a class="btn primary" href="assets/portfolio-2026.pdf">PDF 포트폴리오 받기</a>
+        <a class="btn ghost" href="https://github.com/Anthony-Jo">GitHub</a>
+      </div>
+    </div>
+    <img src="assets/launcher-home.jpg" alt="L4Box 교육용 런처 홈 화면" width="1400" height="788">
+  </div>
+</header>
+
+<section id="overview">
+  <div class="wrap">
+    <p class="eyebrow">OVERVIEW</p>
+    <h2>하드웨어에서 출발해 Android 기기 앱까지</h2>
+    <div class="two">
+      <div>
+        <h3>경력 흐름</h3>
+        <ol class="timeline">
+          <li><span class="yr">2013 – 2018</span><div><b>RF 하드웨어</b>RF 설계·기술영업 5년 (웨이브일렉트로닉스 외 2곳)</div></li>
+          <li><span class="yr">2019 – 2020</span><div><b>임베디드·펌웨어</b>STM32·AVR 과정, 입사 초기 현대케피코 VCU 펌웨어</div></li>
+          <li><span class="yr">2020 – 2024</span><div><b>Android 모바일 앱</b>위자드랩·캐시멜로에서 Google Play 스토어 배포 앱 개발</div></li>
+          <li><span class="yr">2025.04 – 현재</span><div><b>엘포박스 · AOSP 기기 앱</b>교육용 기기 앱 5개 프로젝트 단독 담당 (앱 개발자 3명 중 1명)</div></li>
+        </ol>
+      </div>
+      <dl class="panel">
+        <dt>단독 수행</dt><dd>기획 해석부터 구현, 테스트, 릴리즈, 현장 핫픽스까지</dd>
+        <dt>AI 협업 개발</dt><dd>작업지시서·검증문서를 먼저 쓰고 AI 에이전트에게 구현을 맡김</dd>
+        <dt>Android 모바일 앱</dt><dd>핀테크, BLE, 피트니스, IoT(MQTT), Google Play 스토어 배포</dd>
+        <dt>AOSP 기기 앱</dt><dd>AOSP 10·12·13, 제조사 SDK, Socket.IO, 5개 언어·프랑스 전시 대응</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="ai">
+  <div class="wrap">
+    <p class="eyebrow">HOW I WORK</p>
+    <h2>AI 에이전트에게 맡기되, 기준과 검증은 내가 쥔다</h2>
+    <ol class="steps">
+      <li><b>작업지시서</b><span>요구사항과 범위를 문서로 고정</span></li>
+      <li><b>검증문서</b><span>완료 기준과 테스트를 먼저 정의</span></li>
+      <li class="hl"><b>AI 구현</b><span>ChatGPT Codex·Gemini가 구현, Figma MCP로 디자인 원본 참조</span></li>
+      <li><b>직접 검증</b><span>단위 테스트와 실기기로 내가 판단</span></li>
+      <li><b>문서화</b><span>결과를 문서로 남겨 다음 작업에 재사용</span></li>
+    </ol>
+    <div class="two">
+      <div>
+        <h3>도구와 전환 시점</h3>
+        <p>Gemini로 시작해 2026년 5월 무렵 ChatGPT Codex로 전환했습니다. 트니트니는 Gemini, 런처와 톡톡보드 Android는 5월 전후로 두 도구, 톡톡보드 webOS는 처음부터 Codex로 개발했습니다.</p>
+      </div>
+      <div>
+        <h3>결과를 통제하는 방법</h3>
+        <p>AI 작업 절차를 공통 루틴으로 정해 두고, 기능마다 설계와 검증 기록을 남겨 다음 작업에 다시 씁니다.</p>
+        <p class="proof">대표 사례: React·TypeScript 경험이 부족했지만 Android 저장소를 AI에게 역설계시켜 작업지시서부터 만들고, 3일 만에 안정화 버전, 2주 만에 고객사 검토 버전 완성 (아래 CASE 01)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="webos">
+  <div class="wrap">
+    <p class="eyebrow">CASE 01 · 톡톡보드 webOS</p>
+    <h2>Android 판서 앱을 LG webOS로, 약 2주 만에 혼자 전환</h2>
+    <div class="case">
+      <div>
+        <dl class="story">
+          <dt>상황</dt><dd>Android 전자칠판 앱 톡톡보드를 LG 스탠바이미에서도 쓰게 해야 했습니다.</dd>
+          <dt>제약</dt><dd>React·TypeScript 경험이 부족했고, 신규 기획서도 추가 디자인도 없이 혼자 해야 했습니다.</dd>
+          <dt>내가 한 일</dt><dd>기존 Android 저장소를 AI 에이전트에게 역설계시켜 변환 작업지시서부터 만들고, 범위를 정해(PDF·분할·미러 제외) ChatGPT Codex와 구현했습니다. 리소스는 그대로 재활용했습니다.</dd>
+          <dt>결과</dt><dd>LG 스탠바이미 IPK 설치·실행을 확인했고, 배포는 LG와 조율 중입니다.</dd>
+        </dl>
+        <div class="badges"><span>3일: 안정화 버전</span><span>2주: 고객사 검토 가능 버전</span></div>
+        <ul class="tags"><li>React</li><li>TypeScript</li><li>Zustand</li><li>Vite</li><li>Canvas 2D</li><li>IndexedDB</li><li>webOS IPK</li></ul>
+      </div>
+      <figure class="shots" style="margin:0">
+        <img src="assets/webos-memo.jpg" alt="LG 스탠바이미용 톡톡보드 webOS 메모 테마 화면" loading="lazy" width="1400" height="788">
+        <figcaption class="cap">LG 스탠바이미용 톡톡보드 webOS</figcaption>
+      </figure>
+    </div>
+    <div class="cards" style="margin-top:32px">
+      <div class="card"><p class="k">INPUT</p><h3>터치와 리모컨</h3><p>한 번의 접촉이 Pointer·Touch 이벤트로 중복 전달돼 선이 두 번 그려지던 문제를 입력 소스 조정으로 해결. 동시 접촉 10개, 리모컨 포커스·Back 지원.</p></div>
+      <div class="card"><p class="k">RENDER</p><h3>필기가 쌓여도 가볍게</h3><p>확정 캔버스와 입력 프리뷰를 분리하고 새 구간만 프레임 단위로 추가. 오래된 기록은 PNG 체크포인트로 병합, Undo/Redo 20단계 유지.</p></div>
+      <div class="card"><p class="k">SAVE</p><h3>저장이 필기를 막지 않게</h3><p>입력 중에는 저장·체크포인트를 보류하고 입력이 끝나면 다시 예약.</p><p class="proof">로컬 검증: 300개 제스처 누적 후 602좌표 획 저장, 입력 중 저장 0회, 새로고침 전후 화면 일치</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="launcher">
+  <div class="wrap">
+    <p class="eyebrow">CASE 02 · L4Box Launcher</p>
+    <h2>교육용 AOSP 런처를 2025년 4월부터 혼자 개발·운영</h2>
+    <div class="case">
+      <div>
+        <ul class="plain">
+          <li>톡톡박스(64인치 일체형, Android 10)와 톡톡미니(셋톱박스, Android 12·13)의 홈 런처</li>
+          <li>한·영·베·불·일 5개 언어</li>
+          <li>콘텐츠(APK) 탐색·설치·업데이트·삭제, 프로필</li>
+          <li>보호자 인증, 사용시간 제한, 우편함·알림</li>
+          <li>LMS 원격제어, 판서·캡처 오버레이, QR 사진 전송</li>
+        </ul>
+        <p class="stat">약 400대</p>
+        <p>국내에 탑재된 AOSP 기기 (톡톡박스·톡톡미니)</p>
+        <ul class="tags"><li>Kotlin</li><li>Coroutines</li><li>Retrofit·OkHttp</li><li>Socket.IO</li><li>Service</li><li>제조사 SMDT SDK</li><li>MockWebServer</li></ul>
+      </div>
+      <div class="shots">
+        <img src="assets/launcher-home.jpg" alt="L4Box 런처 홈 화면" loading="lazy" width="1400" height="788">
+        <div class="shots two-up">
+          <img src="assets/launcher-content.jpg" alt="콘텐츠 관리 화면" loading="lazy" width="1400" height="788">
+          <img src="assets/launcher-screentime.jpg" alt="사용시간 설정 팝업" loading="lazy" width="1400" height="788">
+        </div>
+      </div>
+    </div>
+    <h3 style="margin-top:40px">현장에서 끊기지 않게: 안정화 사례 4가지</h3>
+    <div class="cards c2" style="margin-top:12px">
+      <div class="card"><h3>동시 인증 실패를 토큰 갱신 1회로</h3><p>요청마다 따로 하던 토큰 갱신을 공통 흐름으로 묶고, 로그아웃 뒤 늦게 온 결과는 무시</p><p class="proof">실기기: 동시 401 요청 8건 → refresh 1회 공유, 재시도 8건 모두 성공</p></div>
+      <div class="card"><h3>LMS 재연결을 상태 복구까지</h3><p>소켓·프로필·서버 상태를 분리하고, 네트워크 변화에 맞춰 재가입·전체 상태 재조회</p><p class="proof">비정상 응답 5종을 반복 주입해도 원격 잠금 유지와 복구 확인</p></div>
+      <div class="card"><h3>QR 사진 전송</h3><p>등록·수신·저장·보고를 단계별로 나누고, 재연결 때 같은 사진 묶음의 중복 처리를 차단</p><p class="proof">Android 10·13에서 전송 중 강제 단절·재등록 → 중복 저장·중복 안내 없음</p></div>
+      <div class="card"><h3>제조사 SDK 무인 설치</h3><p>SMDT SDK 설치 경로를 분리하고, 설치 파일 수명 보호와 재부팅 후 잔여 파일 복구 구현</p><p class="proof">단위 테스트 383개와 Release 빌드 통과 상태로 릴리즈</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="board">
+  <div class="wrap">
+    <p class="eyebrow">CASE 03 · 톡톡보드 Android · 2025.06 – 2026.10</p>
+    <h2>전자칠판 판서 엔진을 직접 고치고 넓히다</h2>
+    <div class="case">
+      <div>
+        <dl class="story">
+          <dt>엔진</dt><dd>외부 모듈이던 드로잉 엔진을 앱 안으로 가져와 직접 고칠 수 있게 정리했습니다.</dd>
+          <dt>버그</dt><dd>Undo 보관 한도를 넘기면 오래된 획이 사라지던 문제를 기반 레이어 보존 방식으로 수정했습니다.</dd>
+          <dt>판서</dt><dd>멀티터치 최대 10포인트, 넓은 면적 터치는 지우개로 동작. 분할·미러링·2인 모드, 최대 12페이지 상태 복원.</dd>
+          <dt>PDF</dt><dd>렌더링 해상도·픽셀 수 상한, Bitmap 소유권·해제 규칙으로 메모리를 관리했습니다.</dd>
+          <dt>AI 퀴즈</dt><dd>Google AI Studio API로 연령별 수학 퀴즈를 만들어 데모용 빌드에 탑재했습니다.</dd>
+        </dl>
+        <ul class="tags"><li>Kotlin</li><li>ViewModel·LiveData</li><li>Canvas·Bitmap</li><li>PdfRenderer</li></ul>
+      </div>
+      <div class="shots">
+        <img src="assets/board-memo.jpg" alt="톡톡보드 메모 테마에 필기한 화면" loading="lazy" width="1400" height="788">
+        <div class="shots two-up">
+          <img src="assets/board-split.jpg" alt="분할 보드 모드" loading="lazy" width="1400" height="788">
+          <img src="assets/board-draw.jpg" alt="흰 배경에 그린 그림" loading="lazy" width="1400" height="788">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="projects">
+  <div class="wrap">
+    <p class="eyebrow">PROJECT · 트니트니 체조놀이 · 2025.05 – 2026.08</p>
+    <h2>어린이 체조 영상 앱을 첫 커밋부터 상용 버전까지</h2>
+    <div class="case">
+      <div>
+        <ul class="plain">
+          <li>프로젝트 생성부터 2025.06.30 첫 상용 버전까지 단독 개발 (스토어가 아닌 AOSP 기기 탑재 앱)</li>
+          <li>WebView 재생을 ExoPlayer·Mux 네이티브 플레이어로 전환, 720~1080p 화질 선택</li>
+          <li>5개 언어 음성 안내: 사전 녹음 MP3를 SoundPool로 캐싱</li>
+          <li>딥링크로 들어온 언어 값 처리와 방어</li>
+          <li>Gemini와 협업해 개발</li>
+        </ul>
+        <ul class="tags"><li>Kotlin</li><li>Media3·ExoPlayer</li><li>Mux Player</li><li>SoundPool</li><li>Glide·APNG</li></ul>
+      </div>
+      <div class="shots">
+        <img src="assets/tuni-home.jpg" alt="트니트니 체조놀이 홈 화면" loading="lazy" width="1400" height="788">
+        <div class="shots two-up">
+          <img src="assets/tuni-list.jpg" alt="캐릭터별 영상 목록" loading="lazy" width="1400" height="788">
+          <img src="assets/tuni-player.jpg" alt="영상 플레이어 컨트롤" loading="lazy" width="1400" height="788">
+        </div>
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:64px">PROJECT · 따라쓰기 시리즈 · 2025.06 – 2025.09</p>
+    <h2>기존 교육 앱을 넘겨받아 크래시·속도·다국어 정비</h2>
+    <div class="shots three-up">
+      <figure style="margin:0"><img src="assets/trace-hangul.jpg" alt="한글 자음 따라쓰기 화면" loading="lazy" width="760" height="428"><figcaption class="cap">한글 자음·모음</figcaption></figure>
+      <figure style="margin:0"><img src="assets/trace-alpha.jpg" alt="알파벳 따라쓰기 화면" loading="lazy" width="760" height="428"><figcaption class="cap">알파벳 소문자·대문자</figcaption></figure>
+      <figure style="margin:0"><img src="assets/trace-num.jpg" alt="숫자 따라쓰기 화면" loading="lazy" width="760" height="428"><figcaption class="cap">숫자</figcaption></figure>
+    </div>
+    <div class="badges" style="margin-top:20px"><span>크래시 안정화</span><span>다국어 대응</span><span>드로잉 속도 개선</span></div>
+  </div>
+</section>
+
+<section id="career">
+  <div class="wrap">
+    <p class="eyebrow">CAREER · 캐시멜로 · 2023.03 – 2024.10</p>
+    <h2>5개국 핀테크 환전 앱의 레거시를 정리하고 넓히다</h2>
+    <div class="case">
+      <div>
+        <p>외화 환전·송금, 현지 ATM 출금 앱. 홍콩·필리핀·인도네시아·싱가포르·일본 서비스, 한국 오픈 준비. 개발팀에서 Android 담당.</p>
+        <dl class="story">
+          <dt>구조 개선</dt><dd>Java→Kotlin, MVC→MVP, findViewById→View Binding 전환, API 공통화, 의존성 정리</dd>
+          <dt>신원 인증</dt><dd>홍콩·일본 신분증과 여권 OCR, NFC 스캔, 본인·계좌 인증</dd>
+          <dt>해외 확장</dt><dd>필리핀 RCBC ATM 출금, 위치 기반 ATM 탐색(Google Map·Place), 일본 현지 서비스</dd>
+          <dt>보안·OS</dt><dd>NAVER App Safer 보안 SDK, SDK 33·34(Android 13·14) 대응, Firebase Crashlytics·FCM</dd>
+        </dl>
+      </div>
+      <div class="phones">
+        <img src="assets/cash-exchange.jpg" alt="환전 금액 계산 화면" loading="lazy">
+        <img src="assets/cash-atm.jpg" alt="ATM 출금 화면" loading="lazy">
+        <img src="assets/cash-login.jpg" alt="로그인과 지갑 화면" loading="lazy">
+      </div>
+    </div>
+
+    <p class="eyebrow" style="margin-top:64px">CAREER · 위자드랩 · 2020.01 – 2023.03</p>
+    <h2>웨어러블·피트니스·모빌리티, 기기와 붙은 앱들</h2>
+    <div class="cards">
+      <div class="card"><img src="assets/wiz-ble.jpg" alt="스마트폰과 워치 BLE 페어링 실물 사진" loading="lazy" style="border-radius:10px;margin-bottom:12px"><p class="k">2020.11 – 2021.06</p><h3>휴이노 MEMO</h3><p>워치·패치 웨어러블과 BLE 통신, 심박 모니터링. 페어링·연결 인터페이스 구현</p></div>
+      <div class="card"><img src="assets/wiz-candy.jpg" alt="LG Candy 피트니스 앱 화면" loading="lazy" style="border-radius:10px;margin-bottom:12px"><p class="k">2021.09 – 2022.06</p><h3>LG Candy</h3><p>피트니스 기록·콘텐츠 앱. 갤럭시워치 데이터 연동, 캘린더·목표·프로필 UI, TalkBack 접근성</p></div>
+      <div class="card"><img src="assets/wiz-molda.jpg" alt="현대케피코 Molda 서비스 구성도" class="fit" loading="lazy" style="border-radius:10px;margin-bottom:12px;background:#fff"><p class="k">2022.07 – 2022.12</p><h3>현대케피코 Molda</h3><p>동남아향 배터리 교체형 공유 전기오토바이 관리 앱. 차량등록증 OCR, 차량 제어 위젯</p></div>
+    </div>
+    <p style="margin-top:16px">그 밖에 트럭 타이어 공기압 IoT 앱(MQTT). 입사 초기에는 현대케피코 VCU 펌웨어를 맡았고, 사원 입사 후 2023년 선임연구원 진급.</p>
+  </div>
+</section>
+
+<section class="alt" id="hardware">
+  <div class="wrap">
+    <p class="eyebrow">BACKGROUND</p>
+    <h2>회로와 펌웨어를 아는 Android 개발자</h2>
+    <div class="case">
+      <ol class="timeline">
+        <li><span class="yr">2013 – 2018</span><div>RF 하드웨어 설계·기술영업 5년 (웨이브일렉트로닉스, 알토스테크놀러지, 휴택). 무선설비기사.</div></li>
+        <li><span class="yr">2019</span><div>STM32·AVR 임베디드 과정. 주차장·엘리베이터, 세탁기, RTOS 모니터링 등 펌웨어 프로젝트 6개를 회로부터 직접 구성. <a href="https://github.com/Anthony-Jo?tab=repositories&amp;q=project_">코드 보기</a></div></li>
+        <li><span class="yr">2020</span><div>위자드랩 입사 초기 현대케피코 VCU 펌웨어.</div></li>
+        <li><span class="yr">지금</span><div>AOSP 런처, 제조사 SDK, BLE·MQTT·Socket.IO처럼 기기와 맞닿은 Android에서 이 경험을 씁니다.</div></li>
+      </ol>
+      <div class="shots two-up">
+        <img src="assets/hw-parking.jpg" alt="STM32 주차장·엘리베이터 프로젝트 실물" loading="lazy">
+        <img src="assets/hw-pcb.jpg" alt="OrCAD PCB 레이아웃" loading="lazy" style="background:#1E2620">
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <h2>감사합니다</h2>
+    <p>Email <a href="mailto:zamake@naver.com">zamake@naver.com</a> · GitHub <a href="https://github.com/Anthony-Jo">github.com/Anthony-Jo</a></p>
+    <p><a href="assets/portfolio-2026.pdf">PDF 포트폴리오 내려받기</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
