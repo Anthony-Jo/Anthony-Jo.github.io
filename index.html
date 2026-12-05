@@ -193,6 +193,18 @@
   @media (max-width: 620px) { nav .links { display: none; } nav a.brand { margin-right: auto; } }
 
 
+  /* wizardlab stacked rows */
+  .wrow { display: grid; grid-template-columns: 300px 1fr; gap: 28px; align-items: start; padding: 26px 0; border-top: 1px solid var(--line); }
+  .wrow:last-of-type { border-bottom: 1px solid var(--line); }
+  .wrow .k { font-family: var(--mono); font-size: 12px; color: var(--dim); letter-spacing: .08em; margin: 0 0 8px; }
+  .wrow h3 { margin: 0 0 8px; }
+  .wrow p { margin: 0; }
+  .wrow > div { min-width: 0; }
+  .wshots { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+  .wshots img { height: 300px; width: auto; max-width: none; flex: 0 0 auto; border-radius: 12px; border: 1px solid var(--line2); background: #0C1117; }
+  .wshots img.wide { height: 300px; }
+  .wshots img.diagram { background: #fff; }
+  @media (max-width: 860px) { .wrow { grid-template-columns: 1fr; gap: 14px; } .wshots img { height: 220px; } }
   /* app gallery */
   .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 14px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
   .gallery figure { flex: 0 0 min(330px, 80%); margin: 0; scroll-snap-align: start; }
@@ -531,10 +543,10 @@
 
     <h3 style="margin-top:56px">위자드랩 <span class="badge">2020.01 – 2023.03</span></h3>
     <p>서비스개발팀 Android 담당. 사원 입사 후 2023년 선임연구원 진급.</p>
-    <div class="cards" style="margin-top:16px">
-      <div class="tile rv"><img class="thumb" src="assets/wiz-ble.jpg" alt="스마트폰과 워치 BLE 페어링" loading="lazy"><p class="k">2020.11 – 2021.06</p><h3>휴이노 MEMO</h3><p>워치·패치 웨어러블과 BLE 통신, 심박 모니터링, 페어링·연결 인터페이스</p></div>
-      <div class="tile rv"><img class="thumb" src="assets/wiz-candy.jpg" alt="LG Candy 피트니스 앱" loading="lazy"><p class="k">2021.09 – 2022.06</p><h3>LG Candy</h3><p>피트니스 기록·콘텐츠 앱. 갤럭시워치 연동, 캘린더·목표 UI, TalkBack 접근성</p></div>
-      <div class="tile rv"><img class="thumb" src="assets/wiz-molda.png" alt="현대케피코 Molda 서비스 구성도" loading="lazy" style="background:#fff;object-fit:contain"><p class="k">2022.07 – 2022.12</p><h3>현대케피코 Molda</h3><p>동남아향 배터리 교체형 공유 전기오토바이 관리 앱. 차량등록증 OCR, 차량 제어 위젯</p></div>
+    <div style="margin-top:16px">
+      <div class="wrow rv"><div><p class="k">2020.11 – 2021.06</p><h3>휴이노 MEMO</h3><p>워치·패치 웨어러블과 BLE 통신, 심박 모니터링, 페어링·연결 인터페이스</p></div><div class="wshots"><img src="assets/wiz-memo-login.jpg" alt="MEMO 로그인 화면" loading="lazy"><img src="assets/wiz-memo-fail.jpg" alt="로그인 실패 안내" loading="lazy"><img src="assets/wiz-memo-pair1.jpg" alt="워치 기기 검색" loading="lazy"><img src="assets/wiz-memo-pair3.jpg" alt="페어링 연결 중" loading="lazy"><img src="assets/wiz-memo-pair5.jpg" alt="연결 완료 후 심박 표시" loading="lazy"></div></div>
+      <div class="wrow rv"><div><p class="k">2021.09 – 2022.06</p><h3>LG Candy</h3><p>피트니스 기록·콘텐츠 앱. 갤럭시워치 연동, 캘린더·목표 UI, TalkBack 접근성</p></div><div class="wshots"><img src="assets/wiz-candy.jpg" alt="LG Candy 홈" loading="lazy"><img src="assets/wiz-candy-list.jpg" alt="운동 콘텐츠 목록" loading="lazy"><img src="assets/wiz-candy-cal.jpg" alt="월별 운동 기록 캘린더" loading="lazy"><img src="assets/wiz-candy-workout.jpg" alt="운동 진행 화면" loading="lazy"></div></div>
+      <div class="wrow rv"><div><p class="k">2022.07 – 2022.12</p><h3>현대케피코 Molda</h3><p>동남아향 배터리 교체형 공유 전기오토바이 관리 앱. 차량등록증 OCR, 차량 제어 위젯</p></div><div class="wshots"><img class="diagram" src="assets/wiz-molda.png" alt="Molda 서비스 구성도" loading="lazy"><img class="diagram" src="assets/wiz-molda-sw.png" alt="Molda 앱 SW 구성도" loading="lazy"></div></div>
     </div>
     <p style="margin-top:16px">그 밖에 트럭 타이어 공기압 IoT 앱(MQTT, 2022.12 – 2023.02), 입사 초기 현대케피코 VCU 펌웨어(2020.01 – 2020.10).</p>
   </div>
@@ -839,10 +851,10 @@
 
     <h3 style="margin-top:56px">WizardLab <span class="badge">2020.01 – 2023.03</span></h3>
     <p>Android on the service development team. Joined as an associate, promoted to senior researcher in 2023.</p>
-    <div class="cards" style="margin-top:16px">
-      <div class="tile rv"><img class="thumb" src="assets/wiz-ble.jpg" alt="Phone and watch BLE pairing" loading="lazy"><p class="k">2020.11 – 2021.06</p><h3>HUINNO MEMO</h3><p>BLE with watch and patch wearables, heart-rate monitoring, pairing and connection UI</p></div>
-      <div class="tile rv"><img class="thumb" src="assets/wiz-candy.jpg" alt="LG Candy fitness app" loading="lazy"><p class="k">2021.09 – 2022.06</p><h3>LG Candy</h3><p>Fitness log and content app. Galaxy Watch integration, calendar and goal UI, TalkBack accessibility</p></div>
-      <div class="tile rv"><img class="thumb" src="assets/wiz-molda.png" alt="Hyundai Kefico Molda service diagram" loading="lazy" style="background:#fff;object-fit:contain"><p class="k">2022.07 – 2022.12</p><h3>Hyundai Kefico Molda</h3><p>Fleet app for battery-swap shared e-scooters in Southeast Asia. Vehicle registration OCR, vehicle control widget</p></div>
+    <div style="margin-top:16px">
+      <div class="wrow rv"><div><p class="k">2020.11 – 2021.06</p><h3>HUINNO MEMO</h3><p>BLE with watch and patch wearables, heart-rate monitoring, pairing and connection UI</p></div><div class="wshots"><img src="assets/wiz-memo-login.jpg" alt="MEMO login screen" loading="lazy"><img src="assets/wiz-memo-fail.jpg" alt="Login failure dialog" loading="lazy"><img src="assets/wiz-memo-pair1.jpg" alt="Searching for the watch" loading="lazy"><img src="assets/wiz-memo-pair3.jpg" alt="Pairing in progress" loading="lazy"><img src="assets/wiz-memo-pair5.jpg" alt="Connected, heart rate shown" loading="lazy"></div></div>
+      <div class="wrow rv"><div><p class="k">2021.09 – 2022.06</p><h3>LG Candy</h3><p>Fitness log and content app. Galaxy Watch integration, calendar and goal UI, TalkBack accessibility</p></div><div class="wshots"><img src="assets/wiz-candy.jpg" alt="LG Candy home" loading="lazy"><img src="assets/wiz-candy-list.jpg" alt="Workout content list" loading="lazy"><img src="assets/wiz-candy-cal.jpg" alt="Monthly workout calendar" loading="lazy"><img src="assets/wiz-candy-workout.jpg" alt="Workout in progress" loading="lazy"></div></div>
+      <div class="wrow rv"><div><p class="k">2022.07 – 2022.12</p><h3>Hyundai Kefico Molda</h3><p>Fleet app for battery-swap shared e-scooters in Southeast Asia. Vehicle registration OCR, vehicle control widget</p></div><div class="wshots"><img class="diagram" src="assets/wiz-molda.png" alt="Molda service diagram" loading="lazy"><img class="diagram" src="assets/wiz-molda-sw.png" alt="Molda app software structure" loading="lazy"></div></div>
     </div>
     <p style="margin-top:16px">Also: truck tire pressure IoT app (MQTT, 2022.12 – 2023.02) and Hyundai Kefico VCU firmware early on (2020.01 – 2020.10).</p>
   </div>
