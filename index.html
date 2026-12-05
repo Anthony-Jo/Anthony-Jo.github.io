@@ -890,7 +890,7 @@
     metaDesc.content = T[l].desc;
     document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
     try { localStorage.setItem('lang', l); } catch (e) {}
-    if (push) { const u = new URL(location); u.searchParams.set('lang', l); u.hash = ''; history.replaceState(null, '', u); }
+    if (push) { try { const u = new URL(location); u.searchParams.set('lang', l); u.hash = ''; history.replaceState(null, '', u); } catch (e) {} }
     const pre = document.querySelector('[data-lang="' + l + '"] .tty');
     if (pre) typeTerm(pre);
   }
