@@ -169,12 +169,37 @@
   .meta { font-family: var(--mono); font-size: 13px; color: var(--dim); margin: -4px 0 22px; }
   hr.sep { border: 0; border-top: 1px solid var(--line); margin: 0; }
 
-  .tile > img.thumb { border-radius: 10px; margin-bottom: 14px; height: 170px; width: 100%; object-fit: cover; object-position: top; background: #0C1117; border: 1px solid var(--line); }
+  .tile > img.thumb { border-radius: 10px; margin-bottom: 14px; aspect-ratio: 16 / 9; width: 100%; object-fit: cover; object-position: center; background: #0C1117; border: 1px solid var(--line); }
   .phones { display: flex; gap: 10px; }
   .phones img { width: 32%; border-radius: 12px; border: 1px solid var(--line2); }
 
   footer { padding: 96px 0 64px; border-top: 1px solid var(--line); background: radial-gradient(600px 300px at 50% 0%, rgba(61,220,151,.08), transparent); }
   footer h2 { font-size: clamp(30px, 5vw, 52px); }
+
+
+  /* floating status bar + language toggle */
+  nav { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); width: min(1160px, calc(100% - 24px)); border: 1px solid var(--line2); border-radius: 14px; background: rgba(12,17,23,.78); box-shadow: 0 10px 40px -12px rgba(0,0,0,.7); }
+  nav .wrap { padding: 0 8px 0 18px; height: 52px; max-width: none; }
+  nav .links { display: flex; gap: 20px; overflow-x: auto; scrollbar-width: none; margin-right: auto; }
+  nav .links::-webkit-scrollbar { display: none; }
+  nav a.brand { margin-right: 18px; flex: none; }
+  .lang { flex: none; display: inline-flex; border: 1px solid var(--line2); border-radius: 10px; padding: 3px; background: #0A0E13; margin-left: 12px; }
+  .lang button { font: 600 13px var(--mono); color: var(--body); background: none; border: 0; border-radius: 7px; padding: 6px 11px; cursor: pointer; min-height: 32px; }
+  .lang button[aria-pressed="true"] { background: var(--green); color: #05130D; }
+  .lang button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+  body { padding-top: 64px; }
+  html { scroll-padding-top: 84px; }
+  html[lang="ko"] [data-lang="en"], html[lang="en"] [data-lang="ko"] { display: none !important; }
+  @media (max-width: 620px) { nav .links { display: none; } nav a.brand { margin-right: auto; } }
+
+
+  /* app gallery */
+  .gallery { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 0 14px; scrollbar-width: thin; scrollbar-color: var(--line2) transparent; }
+  .gallery figure { flex: 0 0 min(330px, 80%); margin: 0; scroll-snap-align: start; }
+  .gallery .shot img { aspect-ratio: 16 / 9; object-fit: cover; }
+  .gallery figcaption { margin-top: 10px; }
+  .gallery figcaption b { display: block; font-size: 16px; color: var(--text); }
+  .gallery figcaption span { font-size: 13.5px; color: var(--dim); font-family: var(--mono); }
 
   /* reveal on scroll */
   .rv { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
@@ -206,19 +231,22 @@
 </head>
 <body>
 
-<nav><div class="wrap">
+
+<nav aria-label="Site"><div class="wrap">
   <a class="brand" href="#top">skjo<span>.dev</span></a>
-  <a href="#glance">한눈에</a>
-  <a href="#ai">AI 협업</a>
-  <a href="#learn">새 스택</a>
-  <a href="#webos">webOS</a>
-  <a href="#launcher">런처</a>
-  <a href="#board">톡톡보드</a>
-  <a href="#more">프로젝트</a>
-  <a href="#career">이전 경력</a>
-  <a href="#contact">연락처</a>
+  <div class="links" data-lang="ko">
+    <a href="#glance">한눈에</a><a href="#ai">AI 협업</a><a href="#learn">새 스택</a><a href="#webos">webOS</a><a href="#launcher">런처</a><a href="#board">톡톡보드</a><a href="#more">프로젝트</a><a href="#career">이전 경력</a><a href="#contact">연락처</a>
+  </div>
+  <div class="links" data-lang="en">
+    <a href="#en-glance">Overview</a><a href="#en-ai">AI workflow</a><a href="#en-learn">New stacks</a><a href="#en-webos">webOS</a><a href="#en-launcher">Launcher</a><a href="#en-board">TokTokBoard</a><a href="#en-more">Projects</a><a href="#en-career">Career</a><a href="#en-contact">Contact</a>
+  </div>
+  <div class="lang" role="group" aria-label="Language">
+    <button type="button" data-set="ko" aria-pressed="true">한</button>
+    <button type="button" data-set="en" aria-pressed="false">EN</button>
+  </div>
 </div></nav>
 
+<div data-lang="ko">
 <header class="hero" id="top">
   <div class="wrap grid">
     <div class="rv">
@@ -235,7 +263,7 @@
     </div>
     <div class="term rv" aria-label="AI 협업 작업 흐름 예시">
       <div class="bar"><i></i><i></i><i></i><span>toktokboard-webos — codex</span></div>
-<pre id="term"><span class="p">$</span> <span class="w">cat</span> spec/webos-v2.md <span class="d"># 작업지시서: 내가 확정</span>
+<pre class="tty"><span class="p">$</span> <span class="w">cat</span> spec/webos-v2.md <span class="d"># 작업지시서: 내가 확정</span>
   scope   : 판서·Undo/Redo·저장·5개 언어
   exclude : PDF, 분할, 미러링
 <span class="p">$</span> <span class="w">cat</span> verify/checklist.md <span class="d"># 검증 기준: 먼저 정의</span>
@@ -254,6 +282,20 @@
     </div>
   </div>
 </header>
+
+<section id="apps" style="padding:24px 0 8px">
+  <div class="wrap">
+    <p class="label">apps i built</p>
+    <h3 style="margin-bottom:16px">제가 만든 앱 화면</h3>
+    <div class="gallery">
+      <figure><div class="shot"><img src="assets/launcher-home.jpg" alt="L4Box 런처" loading="lazy"></div><figcaption><b>L4Box 런처</b><span>교육용 AOSP 기기 홈 화면</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/webos-board.jpg" alt="톡톡보드 webOS" loading="lazy"></div><figcaption><b>톡톡보드 webOS</b><span>LG 스탠바이미 전자칠판</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/board-memo.png" alt="톡톡보드 Android" loading="lazy"></div><figcaption><b>톡톡보드 Android</b><span>전자칠판 판서 앱</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/tuni-home.jpg" alt="트니트니 체조놀이" loading="lazy"></div><figcaption><b>트니트니 체조놀이</b><span>어린이 체조 영상 앱</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/trace-hangul.png" alt="따라쓰기 시리즈" loading="lazy"></div><figcaption><b>따라쓰기 시리즈</b><span>한글·알파벳·숫자 따라쓰기</span></figcaption></figure>
+    </div>
+  </div>
+</section>
 
 <section id="glance" style="padding-top:40px">
   <div class="wrap">
@@ -370,8 +412,12 @@
         <dt>결과</dt><dd>3일 만에 안정화 버전, 2주 만에 고객사 검토 가능한 앱. 이후 기간은 고객사 요구사항 대응이며, 배포는 LG와 세부 조율 중입니다.</dd>
       </dl>
       <figure class="rv" style="margin:0">
-        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/webos-memo.jpg" alt="LG 스탠바이미용 톡톡보드 webOS 메모 테마 화면" loading="lazy" width="1920" height="1080"></div>
-        <figcaption class="cap2">LG 스탠바이미용 톡톡보드 webOS</figcaption>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/webos-board.jpg" alt="톡톡보드 webOS 칠판 테마에 손글씨를 쓴 화면" loading="lazy" width="1600" height="900"></div>
+        <figcaption class="cap2">LG 스탠바이미에서 돌아가는 톡톡보드 webOS · 칠판 테마 판서</figcaption>
+        <div class="shots2">
+          <figure style="margin:0"><div class="shot"><img src="assets/webos-magnifier.jpg" alt="돋보기 기능으로 글씨를 확대한 화면" loading="lazy" width="1920" height="1080"></div><figcaption class="cap2">돋보기</figcaption></figure>
+          <figure style="margin:0"><div class="shot"><img src="assets/webos-timer.jpg" alt="스톱워치를 띄운 메모 테마 화면" loading="lazy" width="1600" height="900"></div><figcaption class="cap2">메모 테마 · 스톱워치</figcaption></figure>
+        </div>
       </figure>
     </div>
     <div class="cards">
@@ -397,9 +443,10 @@
       </div>
       <div class="rv">
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/launcher-home.jpg" alt="L4Box 런처 홈 화면" loading="lazy" width="1920" height="1080"></div>
+        <p class="cap2">L4Box 런처 홈 · 톡톡박스·톡톡미니 기본 화면</p>
         <div class="shots2">
-          <div class="shot"><img src="assets/launcher-content.jpg" alt="콘텐츠 관리 화면" loading="lazy" width="1920" height="1080"></div>
-          <div class="shot"><img src="assets/launcher-screentime.jpg" alt="사용시간 설정 팝업" loading="lazy" width="1920" height="1080"></div>
+          <figure style="margin:0"><div class="shot"><img src="assets/launcher-content.jpg" alt="콘텐츠 관리 화면" loading="lazy" width="1920" height="1080"></div><figcaption class="cap2">콘텐츠(APK) 관리</figcaption></figure>
+          <figure style="margin:0"><div class="shot"><img src="assets/launcher-screentime.jpg" alt="사용시간 설정 팝업" loading="lazy" width="1920" height="1080"></div><figcaption class="cap2">사용시간 제한</figcaption></figure>
         </div>
       </div>
     </div>
@@ -426,10 +473,11 @@
         <dt>AI 퀴즈</dt><dd>Google AI Studio API로 연령별 수학 퀴즈를 만들어 데모용 빌드에 탑재했습니다.</dd>
       </dl>
       <div class="rv">
-        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/board-split.jpg" alt="분할 보드 모드" loading="lazy" width="1920" height="1080"></div>
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/board-memo.png" alt="메모 테마 포스트잇에 손글씨를 쓴 톡톡보드 화면" loading="lazy" width="760" height="428"></div>
+        <p class="cap2">톡톡보드 Android · 전자칠판 메모 테마 판서</p>
         <div class="shots2">
-          <div class="shot"><img src="assets/board-memo.png" alt="메모 테마에 필기한 화면" loading="lazy" width="760" height="428"></div>
-          <div class="shot"><img src="assets/board-draw.png" alt="흰 배경에 그린 그림" loading="lazy" width="760" height="428"></div>
+          <figure style="margin:0"><div class="shot"><img src="assets/board-text.png" alt="검은 칠판 테마에 쓴 글씨" loading="lazy" width="760" height="428"></div><figcaption class="cap2">칠판 테마</figcaption></figure>
+          <figure style="margin:0"><div class="shot"><img src="assets/board-draw.png" alt="흰 배경에 그린 그림" loading="lazy" width="760" height="428"></div><figcaption class="cap2">그림 그리기</figcaption></figure>
         </div>
       </div>
     </div>
@@ -504,24 +552,357 @@
     <p class="mono" style="margin-top:48px;font-size:13px;color:var(--dim)">© 2026 조성광 · built with an AI agent, verified by me</p>
   </div>
 </footer>
+</div>
+
+<div data-lang="en">
+<header class="hero" id="en-top">
+  <div class="wrap grid">
+    <div class="rv">
+      <div class="status"><i></i>Currently at L4Box · Open to new opportunities</div>
+      <h1>Sungkwang Jo</h1>
+      <p class="role">Android Developer · 6y 8m · AOSP · AI-assisted</p>
+      <p class="lead">I let <span class="grad">AI agents</span> write the code.<br>I own the criteria and the verification.</p>
+      <p class="lead2">Android developer with 6 years 8 months of experience, building and running five apps for educational AOSP devices on my own. Working this way, I ported an Android app to an LG webOS web app in two weeks, starting with almost no React knowledge.</p>
+      <div class="btns">
+        <a class="btn primary" href="#en-webos">See the key case →</a>
+        <a class="btn ghost" href="assets/portfolio-2026.pdf">PDF portfolio (KR)</a>
+        <a class="btn ghost" href="https://github.com/Anthony-Jo">GitHub</a>
+      </div>
+    </div>
+    <div class="term rv" aria-label="Example of an AI-assisted workflow">
+      <div class="bar"><i></i><i></i><i></i><span>toktokboard-webos — codex</span></div>
+<pre class="tty"><span class="p">$</span> <span class="w">cat</span> spec/webos-v2.md <span class="d"># work order: decided by me</span>
+  scope   : drawing, undo/redo, save, 5 languages
+  exclude : PDF, split view, mirroring
+<span class="p">$</span> <span class="w">cat</span> verify/checklist.md <span class="d"># checks: defined first</span>
+  [ ] one touch = one stroke (no Pointer/Touch dupes)
+  [ ] zero autosaves during input
+  [ ] identical screen before/after reload
+<span class="p">$</span> <span class="v">codex</span> implement --spec webos-v2.md
+  <span class="v">▸ agent</span> reverse-engineer Android repo … done
+  <span class="v">▸ agent</span> build with React + TS + Zustand … done
+<span class="p">$</span> <span class="w">verify</span> --local
+  <span class="c">✓</span> 300 gestures → 602 pts stroke saved
+  <span class="c">✓</span> saves during input: 0
+  <span class="c">✓</span> reload diff: none
+  <span class="c">✓</span> IPK install &amp; run on LG StanbyME
+<span class="a">→ Day 3 stable build · Day 14 client review build</span> <span class="cursor"></span></pre>
+    </div>
+  </div>
+</header>
+
+<section id="en-apps" style="padding:24px 0 8px">
+  <div class="wrap">
+    <p class="label">apps i built</p>
+    <h3 style="margin-bottom:16px">Apps I built</h3>
+    <div class="gallery">
+      <figure><div class="shot"><img src="assets/launcher-home.jpg" alt="L4Box Launcher" loading="lazy"></div><figcaption><b>L4Box Launcher</b><span>Home screen for educational AOSP devices</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/webos-board.jpg" alt="TokTokBoard webOS" loading="lazy"></div><figcaption><b>TokTokBoard webOS</b><span>Whiteboard for LG StanbyME</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/board-memo.png" alt="TokTokBoard Android" loading="lazy"></div><figcaption><b>TokTokBoard Android</b><span>Whiteboard drawing app</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/tuni-home.jpg" alt="Tuni-Tuni Kids Exercise" loading="lazy"></div><figcaption><b>Tuni-Tuni Kids Exercise</b><span>Kids exercise video app</span></figcaption></figure>
+      <figure><div class="shot"><img src="assets/trace-hangul.png" alt="Tracing series" loading="lazy"></div><figcaption><b>Tracing series</b><span>Hangul, alphabet and number tracing</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="en-glance" style="padding-top:40px">
+  <div class="wrap">
+    <p class="label">at a glance</p>
+    <div class="bento">
+      <div class="tile glow rv"><p class="k">Experience</p><div class="num">6<small>y</small> 8<small>m</small></div><p class="cap">Android app development (since 2020.01)</p></div>
+      <div class="tile rv"><p class="k">Solo projects</p><div class="num">5</div><p class="cap">Every L4Box project, each owned solo (team of 3 app devs)</p></div>
+      <div class="tile rv"><p class="k">Devices</p><div class="num">~400</div><p class="cap">Educational AOSP devices in Korea running my launcher</p></div>
+      <div class="tile rv"><p class="k">New stack</p><div class="num">2<small>wks</small></div><p class="cap">Android → LG webOS (React·TS) port, solo</p></div>
+      <div class="tile span2 rv">
+        <p class="k">Stack</p>
+        <ul class="chips">
+          <li class="on">Kotlin</li><li class="on">Coroutines·Flow</li><li>Java</li><li>MVVM·MVP</li><li>Retrofit·OkHttp</li><li class="on">AOSP</li><li>Socket.IO</li><li>BLE</li><li>MQTT</li><li>Media3·ExoPlayer</li><li>Canvas·PdfRenderer</li><li>Firebase</li><li class="on">React</li><li class="on">TypeScript</li><li>Zustand</li><li>IndexedDB</li>
+        </ul>
+      </div>
+      <div class="tile span2 rv">
+        <p class="k">AI toolkit</p>
+        <ul class="chips">
+          <li class="on">ChatGPT Codex</li><li>Gemini</li><li class="on">Figma MCP</li><li>Google AI Studio API</li>
+        </ul>
+        <p class="cap" style="margin-top:12px">383 unit tests · 5 languages (KO·EN·VI·FR·JA) · AOSP 10·12·13</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="en-ai">
+  <div class="wrap">
+    <p class="label">how i work with ai</p>
+    <h2>AI writes fast. I make sure it's <span class="grad">right</span>.</h2>
+    <p class="sub">When you hand work to AI, what matters is what you delegate and what a person stays in control of. I write the work order and the verification doc before any code, and I judge the result myself with unit tests and real devices.</p>
+    <ol class="pipe">
+      <li class="rv"><b>Work order</b><span>Pin down requirements and scope in writing</span><em class="who me">me</em></li>
+      <li class="rv"><b>Verification doc</b><span>Define done criteria and tests up front</span><em class="who me">me</em></li>
+      <li class="ai rv"><b>AI builds</b><span>Codex implements, reading Figma source designs via Figma MCP</span><em class="who ai">agent</em></li>
+      <li class="rv"><b>I verify</b><span>Unit tests and real devices</span><em class="who me">me</em></li>
+      <li class="rv"><b>Document</b><span>Leave results as repo docs for reuse</span><em class="who me">me</em></li>
+    </ol>
+    <div class="bento" style="margin-top:14px">
+      <div class="tile span2 rv">
+        <p class="k">Evidence in the repos</p>
+        <ul class="files">
+          <li>AI common work routine<em>launcher · 2026.09</em></li>
+          <li>feature/*.md<em>per-feature design &amp; checks</em></li>
+          <li>null-safety.md<em>server response safety rules</em></li>
+          <li>webos-v2.md<em>webOS port work order</em></li>
+        </ul>
+      </div>
+      <div class="tile span2 rv">
+        <p class="k">Tool switch</p>
+        <div class="rail">
+          <div class="g"><b>Gemini</b><span>~ 2026.05</span></div>
+          <div class="x"><b>ChatGPT Codex</b><span>around 2026.05 ~</span></div>
+        </div>
+        <p class="cap" style="margin-top:14px">Tuni-Tuni was built with Gemini; the launcher and TokTokBoard Android used Gemini before May and Codex after; TokTokBoard webOS used Codex from day one. As a product feature, I used the Google AI Studio API to generate age-appropriate math quizzes for a demo build.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="en-learn">
+  <div class="wrap">
+    <p class="label">new stacks</p>
+    <h2>Stacks I haven't used yet, finished <span class="grad">the same way</span></h2>
+    <p class="sub">I started in hardware and have switched stacks three times: to firmware, to Android, and to the web. The webOS port showed me that even with an unfamiliar stack, setting criteria first and learning while verifying gets usable results on schedule.</p>
+
+    <div class="journey">
+      <div class="tile rv"><span class="yr">2013–2018</span><b>RF hardware</b><p class="cap">Circuit design, technical sales</p><span class="arrow">→</span></div>
+      <div class="tile rv"><span class="yr">2019–2020</span><b>Firmware</b><p class="cap">STM32·AVR, vehicle VCU</p><span class="arrow">→</span></div>
+      <div class="tile rv"><span class="yr">2020–</span><b>Android</b><p class="cap">Mobile apps, AOSP device apps</p><span class="arrow">→</span></div>
+      <div class="tile glow rv"><span class="yr">2026</span><b>React·TypeScript</b><p class="cap">LG webOS web app, with AI</p></div>
+    </div>
+
+    <div class="case" style="margin-top:36px">
+      <div class="rv">
+        <h3>How I pick up a stack I've never used</h3>
+        <ol class="method">
+          <li><span><b>Start from code I know.</b> I have AI reverse-engineer my existing Android repo and draft the work order for the new stack.</span></li>
+          <li><span><b>Cut the scope first.</b> Decide what goes into v1 and what stays out (PDF, split view, mirroring) to shrink the surface for failure.</span></li>
+          <li><span><b>Write the checks first.</b> Even without knowing the syntax, I can judge outcomes like "one touch, one stroke" or "zero saves during input".</span></li>
+          <li><span><b>Fill gaps with AI, then verify.</b> I look up unfamiliar concepts and APIs with AI and learn the stack by verifying the results myself.</span></li>
+        </ol>
+      </div>
+      <div>
+        <div class="days">
+          <div class="tile rv"><div class="d">Day 0</div><p class="cap">Almost no React·TS knowledge, no new specs or designs</p></div>
+          <div class="tile rv"><div class="d">Day 3</div><p class="cap">Stable build</p></div>
+          <div class="tile rv"><div class="d">Day 14</div><p class="cap">Build ready for client (LG Electronics) review</p></div>
+        </div>
+        <div class="tile rv" style="margin-top:14px">
+          <p class="k">What I want to take on next, the same way</p>
+          <ul class="chips next">
+            <li>Jetpack Compose</li><li>Kotlin Multiplatform</li><li>Server API (Ktor)</li><li>iOS (Swift)</li>
+          </ul>
+          <p class="note">I haven't used these at work yet. This is a list of next challenges, not experience.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="sep">
+
+<section id="en-webos">
+  <div class="wrap">
+    <p class="label">case 01 · TokTokBoard webOS · 2026.09 – 2026.11</p>
+    <h2>Porting an Android drawing app to LG webOS, solo, in two weeks</h2>
+    <p class="meta">React · TypeScript · Zustand · Vite · Canvas 2D · IndexedDB · webOS IPK · ChatGPT Codex</p>
+    <div class="case">
+      <dl class="story rv">
+        <dt>Situation</dt><dd>TokTokBoard, an Android whiteboard app, needed to run on the LG StanbyME.</dd>
+        <dt>Constraints</dt><dd>I had little React or TypeScript experience, and there were no new specs or designs. I had to do it alone.</dd>
+        <dt>What I did</dt><dd>I had ChatGPT Codex reverse-engineer the existing Android repo into a port work order, locked the scope and the checks, then built it. Android resources and all five languages were reused as-is.</dd>
+        <dt>Result</dt><dd>A stable build in 3 days and a client-review build in 2 weeks. The rest of the period went to client requirements; release is being coordinated with LG.</dd>
+      </dl>
+      <figure class="rv" style="margin:0">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/webos-board.jpg" alt="Handwriting on the chalkboard theme of TokTokBoard webOS" loading="lazy" width="1600" height="900"></div>
+        <figcaption class="cap2">TokTokBoard webOS on LG StanbyME · chalkboard theme</figcaption>
+        <div class="shots2">
+          <figure style="margin:0"><div class="shot"><img src="assets/webos-magnifier.jpg" alt="Magnifier zooming into handwriting" loading="lazy" width="1920" height="1080"></div><figcaption class="cap2">Magnifier</figcaption></figure>
+          <figure style="margin:0"><div class="shot"><img src="assets/webos-timer.jpg" alt="Memo theme with a stopwatch" loading="lazy" width="1600" height="900"></div><figcaption class="cap2">Memo theme · stopwatch</figcaption></figure>
+        </div>
+      </figure>
+    </div>
+    <div class="cards">
+      <div class="tile rv"><p class="k">Input</p><h3>One touch, one stroke</h3><p>Fixed double-drawn lines caused by the same contact arriving as both Pointer and Touch events by unifying the input source. 10 simultaneous contacts, remote focus and Back support.</p></div>
+      <div class="tile rv"><p class="k">Render</p><h3>Light even as strokes pile up</h3><p>Split the committed canvas from the live preview and append only new segments per frame. Older history merges into PNG checkpoints while keeping 20 levels of undo/redo.</p></div>
+      <div class="tile rv"><p class="k">Save</p><h3>Saving never blocks drawing</h3><p>Saves are deferred while drawing and rescheduled when input ends.</p><p class="proof">After 300 gestures, a 602-point stroke saved, 0 saves during input, identical screen after reload</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="en-launcher" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="label">case 02 · L4Box Launcher · 2025.04 – present</p>
+    <h2>Building and running an educational AOSP launcher solo</h2>
+    <p class="meta">Kotlin · Coroutines·Flow · Retrofit·OkHttp · Socket.IO · Service · SMDT SDK · MockWebServer</p>
+    <div class="case">
+      <div class="rv">
+        <p>The home launcher for TokTokBox (64" all-in-one, Android 10) and TokTokMini (set-top box, Android 12·13). It covers content (APK) install and updates, profiles, parental auth, screen-time limits, LMS remote control, drawing overlay and QR photo transfer.</p>
+        <div class="bento" style="grid-template-columns:1fr 1fr;margin-top:18px">
+          <div class="tile glow"><p class="k">Devices</p><div class="num">~400</div><p class="cap">deployed in Korea</p></div>
+          <div class="tile"><p class="k">Unit tests</p><div class="num">383</div><p class="cap">all passing at release</p></div>
+        </div>
+      </div>
+      <div class="rv">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/launcher-home.jpg" alt="L4Box launcher home screen" loading="lazy" width="1920" height="1080"></div>
+        <p class="cap2">L4Box launcher home · default screen on TokTokBox and TokTokMini</p>
+        <div class="shots2">
+          <figure style="margin:0"><div class="shot"><img src="assets/launcher-content.jpg" alt="Content management screen" loading="lazy" width="1920" height="1080"></div><figcaption class="cap2">Content (APK) management</figcaption></figure>
+          <figure style="margin:0"><div class="shot"><img src="assets/launcher-screentime.jpg" alt="Screen-time settings popup" loading="lazy" width="1920" height="1080"></div><figcaption class="cap2">Screen-time limits</figcaption></figure>
+        </div>
+      </div>
+    </div>
+    <div class="cards c2">
+      <div class="tile rv"><h3>Concurrent auth failures → one token refresh</h3><p>Merged per-request token refreshes into one shared flow and ignored late results arriving after logout.</p><p class="proof">On device: 8 concurrent 401s → 1 shared refresh, all 8 retries succeeded</p></div>
+      <div class="tile rv"><h3>LMS reconnect with full state recovery</h3><p>Separated socket, profile and server state; rejoin and refetch everything as the network changes.</p><p class="proof">Remote lock held and recovered under 5 kinds of repeated malformed responses</p></div>
+      <div class="tile rv"><h3>QR photo transfer</h3><p>Split register, receive, save and report into stages, and blocked duplicate handling of the same photo batch on reconnect.</p><p class="proof">Android 10·13, forced disconnect and re-register mid-transfer → no duplicate saves or notices</p></div>
+      <div class="tile rv"><h3>Unattended install via vendor SDK</h3><p>Separate SMDT SDK install path, installer file lifetime protection, leftover cleanup after reboot, and recovery UX for failed updates.</p><p class="proof">383 unit tests · Release build passing</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="en-board">
+  <div class="wrap">
+    <p class="label">case 03 · TokTokBoard Android · 2025.06 – 2026.10</p>
+    <h2>Taking ownership of a whiteboard drawing engine</h2>
+    <p class="meta">Kotlin · ViewModel·LiveData · Canvas·Bitmap · PdfRenderer · Google AI Studio API</p>
+    <div class="case">
+      <dl class="story rv">
+        <dt>Engine</dt><dd>Brought an external drawing engine module into the app so I could fix it directly.</dd>
+        <dt>Bug</dt><dd>Fixed old strokes vanishing once the undo limit was exceeded, by preserving a base layer.</dd>
+        <dt>Drawing</dt><dd>Up to 10-point multitouch, large-area touch acts as an eraser. Split, mirroring and two-person modes, state restore for up to 12 pages.</dd>
+        <dt>PDF</dt><dd>Managed memory with caps on render resolution and pixel count, plus Bitmap ownership and release rules.</dd>
+        <dt>AI quiz</dt><dd>Generated age-appropriate math quizzes with the Google AI Studio API, shipped in a demo build.</dd>
+      </dl>
+      <div class="rv">
+        <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/board-memo.png" alt="Handwriting on sticky notes in the memo theme" loading="lazy" width="760" height="428"></div>
+        <p class="cap2">TokTokBoard Android · whiteboard memo theme</p>
+        <div class="shots2">
+          <figure style="margin:0"><div class="shot"><img src="assets/board-text.png" alt="Writing on the blackboard theme" loading="lazy" width="760" height="428"></div><figcaption class="cap2">Blackboard theme</figcaption></figure>
+          <figure style="margin:0"><div class="shot"><img src="assets/board-draw.png" alt="Drawing on a white board" loading="lazy" width="760" height="428"></div><figcaption class="cap2">Free drawing</figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="en-more" style="background:var(--bg2)">
+  <div class="wrap">
+    <p class="label">more projects</p>
+    <h2>Other apps running on devices</h2>
+    <div class="cards c2" style="margin-top:28px">
+      <div class="tile rv">
+        <img class="thumb" src="assets/tuni-home.jpg" alt="Tuni-Tuni home screen" loading="lazy">
+        <p class="k">2025.05 – 2026.08 · built with Gemini</p>
+        <h3>Tuni-Tuni Kids Exercise</h3>
+        <p>Kids' exercise video app. Built solo from project creation to the first commercial release in 2025.06 (preinstalled on AOSP devices). Replaced WebView playback with native ExoPlayer and Mux players with 720–1080p quality options, and cached voice guidance in 5 languages with SoundPool.</p>
+        <ul class="chips"><li>Media3·ExoPlayer</li><li>Mux Player</li><li>SoundPool</li><li>Glide·APNG</li></ul>
+      </div>
+      <div class="tile rv">
+        <img class="thumb" src="assets/trace-hangul.png" alt="Hangul tracing screen" loading="lazy">
+        <p class="k">2025.06 – 2025.09</p>
+        <h3>Tracing series</h3>
+        <p>Tracing apps for Hangul consonants and vowels, upper- and lowercase letters, and numbers. Took over the existing series and fixed crashes, added localization, and sped up drawing.</p>
+        <ul class="chips"><li>Crash fixes</li><li>Localization</li><li>Drawing speed</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="en-career">
+  <div class="wrap">
+    <p class="label">career</p>
+    <h2>Previous roles</h2>
+    <div class="case" style="margin-top:28px">
+      <div class="rv">
+        <h3>Cashmallow <span class="badge">2023.03 – 2024.10</span></h3>
+        <p>Fintech app for currency exchange, remittance and local ATM withdrawal. Live in Hong Kong, the Philippines, Indonesia, Singapore and Japan, with a Korea launch in preparation. Android on the dev team.</p>
+        <dl class="story">
+          <dt>Refactoring</dt><dd>Java→Kotlin, MVC→MVP, View Binding, unified API layer</dd>
+          <dt>Identity</dt><dd>OCR for Hong Kong and Japan IDs and passports, NFC My Number Card verification</dd>
+          <dt>Expansion</dt><dd>RCBC ATM withdrawal in the Philippines, ATM finder with Google Map·Place, Indonesia and Japan launches</dd>
+          <dt>Security·OS</dt><dd>NAVER App Safer, SDK 33·34 support, Firebase Crashlytics·FCM</dd>
+        </dl>
+      </div>
+      <div class="phones rv">
+        <img src="assets/cash-exchange.jpg" alt="Exchange amount screen" loading="lazy">
+        <img src="assets/cash-atm.jpg" alt="ATM withdrawal screen" loading="lazy">
+        <img src="assets/cash-login.jpg" alt="Login and wallet screen" loading="lazy">
+      </div>
+    </div>
+
+    <h3 style="margin-top:56px">WizardLab <span class="badge">2020.01 – 2023.03</span></h3>
+    <p>Android on the service development team. Joined as an associate, promoted to senior researcher in 2023.</p>
+    <div class="cards" style="margin-top:16px">
+      <div class="tile rv"><img class="thumb" src="assets/wiz-ble.jpg" alt="Phone and watch BLE pairing" loading="lazy"><p class="k">2020.11 – 2021.06</p><h3>HUINNO MEMO</h3><p>BLE with watch and patch wearables, heart-rate monitoring, pairing and connection UI</p></div>
+      <div class="tile rv"><img class="thumb" src="assets/wiz-candy.jpg" alt="LG Candy fitness app" loading="lazy"><p class="k">2021.09 – 2022.06</p><h3>LG Candy</h3><p>Fitness log and content app. Galaxy Watch integration, calendar and goal UI, TalkBack accessibility</p></div>
+      <div class="tile rv"><img class="thumb" src="assets/wiz-molda.png" alt="Hyundai Kefico Molda service diagram" loading="lazy" style="background:#fff;object-fit:contain"><p class="k">2022.07 – 2022.12</p><h3>Hyundai Kefico Molda</h3><p>Fleet app for battery-swap shared e-scooters in Southeast Asia. Vehicle registration OCR, vehicle control widget</p></div>
+    </div>
+    <p style="margin-top:16px">Also: truck tire pressure IoT app (MQTT, 2022.12 – 2023.02) and Hyundai Kefico VCU firmware early on (2020.01 – 2020.10).</p>
+  </div>
+</section>
+
+<footer id="en-contact">
+  <div class="wrap">
+    <p class="label">contact</p>
+    <h2>Ready for the next device and the <span class="grad">next stack</span></h2>
+    <div class="btns">
+      <a class="btn primary" href="mailto:zamake@naver.com">zamake@naver.com</a>
+      <a class="btn ghost" href="https://github.com/Anthony-Jo">github.com/Anthony-Jo</a>
+      <a class="btn ghost" href="assets/portfolio-2026.pdf">PDF portfolio (KR)</a>
+    </div>
+    <p class="mono" style="margin-top:48px;font-size:13px;color:var(--dim)">© 2026 Sungkwang Jo · built with an AI agent, verified by me</p>
+  </div>
+</footer>
+
+</div>
 
 <script>
-  // reveal on scroll
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-  // terminal: reveal line by line
-  (function () {
-    const pre = document.getElementById('term');
-    if (!pre || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+{
+  const root = document.documentElement;
+  const metaDesc = document.querySelector('meta[name=description]');
+  const T = {
+    ko: { title: '조성광 · Android Developer Portfolio', desc: metaDesc.content },
+    en: { title: 'Sungkwang Jo · Android Developer Portfolio', desc: 'Android developer with 6y 8m of experience building five apps for educational AOSP devices solo. AI agents write the code; I own the criteria and verification.' }
+  };
+  const ran = new Set();
+  function typeTerm(pre) {
+    if (ran.has(pre) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ran.add(pre);
     const lines = pre.innerHTML.split('\n');
-    pre.innerHTML = '';
     let i = 0;
+    pre.innerHTML = '';
     (function next() {
       if (i >= lines.length) return;
       pre.innerHTML = lines.slice(0, ++i).join('\n');
       setTimeout(next, lines[i - 1].includes('$') ? 420 : 160);
     })();
-  })();
+  }
+  function setLang(l, push) {
+    root.lang = l;
+    document.title = T[l].title;
+    metaDesc.content = T[l].desc;
+    document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.set === l));
+    try { localStorage.setItem('lang', l); } catch (e) {}
+    if (push) { const u = new URL(location); u.searchParams.set('lang', l); u.hash = ''; history.replaceState(null, '', u); }
+    const pre = document.querySelector('[data-lang="' + l + '"] .tty');
+    if (pre) typeTerm(pre);
+  }
+  let start = new URLSearchParams(location.search).get('lang');
+  if (!start) { try { start = localStorage.getItem('lang'); } catch (e) {} }
+  if (start !== 'en' && start !== 'ko') start = (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => { setLang(b.dataset.set, true); scrollTo({ top: 0 }); }));
+  document.querySelector('a.brand').addEventListener('click', e => { e.preventDefault(); scrollTo({ top: 0, behavior: 'smooth' }); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+  setLang(start, false);
+}
 </script>
 </body>
 </html>
