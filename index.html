@@ -528,13 +528,13 @@
     <div class="case">
       <dl class="story rv">
         <dt>출발점</dt><dd>2026.02 채용 과제(3일)로 만든 XML 기반 Android 필터 카메라. 촬영·저장, 테스트, 모듈 분리가 없었습니다.</dd>
-        <dt>내가 한 일</dt><dd>업무와 같은 방식으로 단계마다 작업지시서와 검증문서를 먼저 쓰고 AI 코딩 에이전트와 구현했습니다. UI를 Jetpack Compose로 전면 전환하고, 필터 정의를 Android 의존이 없는 순수 Kotlin 모듈(<code>:filter-core</code>)로 분리했으며, 필터가 적용된 사진 촬영·저장을 넣었습니다.</dd>
-        <dt>검증</dt><dd>테스트 38개 통과(Robolectric Compose UI 테스트 포함), Galaxy Z Flip5 실기기 회귀. 필터 6종 모두 29.8~29.9fps, 프레임당 렌더 약 1ms로 병목은 카메라의 30fps입니다.</dd>
+        <dt>내가 한 일</dt><dd>업무와 같은 방식으로 단계마다 작업지시서와 검증문서를 먼저 쓰고 AI 코딩 에이전트와 구현했습니다. UI를 Jetpack Compose로 전면 전환하고, 필터 정의를 Android 의존이 없는 순수 Kotlin 모듈(<code>:filter-core</code>)로 분리했으며, 필터가 적용된 사진 촬영·저장을 넣었습니다. 필터 버튼은 오프스크린 FBO와 PBO·fence 비동기 읽기로 실시간 썸네일을 먼저 만들어 FPS 영향을 측정한 뒤, 샘플 사진을 앱 시작 시 한 번 필터 6종으로 그리는 방식으로 정리하고 앱 아이콘도 새로 만들었습니다.</dd>
+        <dt>검증</dt><dd>테스트 50개 통과(Robolectric Compose UI 테스트 포함), Galaxy Z Flip5 실기기 회귀. 필터 6종 모두 약 29.9fps, 프레임당 렌더 약 1ms로 병목은 카메라의 30fps입니다.</dd>
         <dt>다음</dt><dd>Kotlin Multiplatform 공유 모듈과 iOS 앱(AVFoundation + Metal)으로 넓힐 계획입니다. 지금 공개된 것은 Android 버전입니다.</dd>
       </dl>
       <figure class="rv" style="margin:0">
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/tintly-filters.jpg" alt="Tintly 필터 네 가지(원본·흑백·세피아·비네트)를 같은 장면에 적용한 실기기 화면" loading="lazy" width="1600" height="900"></div>
-        <figcaption class="cap2">Galaxy Z Flip5 실기기 · 같은 장면에 원본·흑백·세피아·비네트 필터, 상단에 실시간 FPS·프레임 시간</figcaption>
+        <figcaption class="cap2">Galaxy Z Flip5 실기기 · 같은 장면에 원본·흑백·세피아·비네트 필터, 상단에 실시간 FPS·프레임 시간, 하단 버튼은 샘플 사진에 각 필터를 적용한 미리보기</figcaption>
         <div class="btns" style="margin-top:16px">
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly">GitHub 저장소 →</a>
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/verification/02-compose-engine.md">검증문서</a>
@@ -542,7 +542,7 @@
       </figure>
     </div>
     <div class="cards">
-      <div class="tile rv"><p class="k">Engine</p><h3>필터를 데이터로</h3><p>필터를 id·셰이더 본문·파라미터 범위를 가진 <code>FilterSpec</code>으로 정의. 생성된 GLSL을 기존 셰이더와 글자 단위로 비교하는 테스트로 색이 바뀌지 않음을 보장.</p><p class="proof">Android 의존 0 (Kotlin JVM 모듈) · 테스트 38개</p></div>
+      <div class="tile rv"><p class="k">Engine</p><h3>필터를 데이터로</h3><p>필터를 id·셰이더 본문·파라미터 범위를 가진 <code>FilterSpec</code>으로 정의. 생성된 GLSL을 기존 셰이더와 글자 단위로 비교하는 테스트로 색이 바뀌지 않음을 보장.</p><p class="proof">Android 의존 0 (Kotlin JVM 모듈) · 테스트 27개</p></div>
       <div class="tile rv"><p class="k">Capture</p><h3>보이는 그대로 저장</h3><p><code>glReadPixels</code>와 ImageCapture + 오프스크린 셰이더를 비교한 뒤, 미리보기와 같은 색이 보장되는 쪽을 골라 MediaStore Pictures/Tintly에 저장.</p><p class="proof">실기기: 1080×1440, 방향·필터 색이 화면과 일치</p></div>
       <div class="tile rv"><p class="k">Found</p><h3>실기기에서만 나는 크래시</h3><p>셰이더 템플릿 정규식의 닫는 <code>}}</code>를 JVM은 받지만 Android ICU 정규식은 거부해 첫 실행에서 크래시. 이스케이프로 고치고 회귀 항목에 추가.</p><p class="proof">JVM 테스트로는 못 잡은 문제를 실기기 회귀에서 발견</p></div>
     </div>
@@ -866,13 +866,13 @@
     <div class="case">
       <dl class="story rv">
         <dt>Starting point</dt><dd>An XML-based Android filter camera I built for a 3-day hiring assignment in 2026.02. No capture, no tests, a single module.</dd>
-        <dt>What I did</dt><dd>Same workflow as at work: a work order and a verification checklist before each stage, implemented with an AI coding agent. Moved the whole UI to Jetpack Compose, split filter definitions into a pure Kotlin module (<code>:filter-core</code>) with no Android dependency, and added filtered photo capture.</dd>
-        <dt>Verified</dt><dd>38 tests passing (including Robolectric Compose UI tests) and an on-device regression pass on a Galaxy Z Flip5. All six filters run at 29.8–29.9 fps with about 1 ms of render time per frame, so the camera's 30 fps is the limit.</dd>
+        <dt>What I did</dt><dd>Same workflow as at work: a work order and a verification checklist before each stage, implemented with an AI coding agent. Moved the whole UI to Jetpack Compose, split filter definitions into a pure Kotlin module (<code>:filter-core</code>) with no Android dependency, and added filtered photo capture. For the filter buttons I first built live thumbnails (offscreen FBO, async PBO + fence readback) and measured their FPS cost, then settled on rendering a sample photo through all six filters once at startup, and made a new app icon.</dd>
+        <dt>Verified</dt><dd>50 tests passing (including Robolectric Compose UI tests) and an on-device regression pass on a Galaxy Z Flip5. All six filters run at about 29.9 fps with about 1 ms of render time per frame, so the camera's 30 fps is the limit.</dd>
         <dt>Next</dt><dd>Planned: a Kotlin Multiplatform shared module and an iOS app (AVFoundation + Metal). What's public today is the Android version.</dd>
       </dl>
       <figure class="rv" style="margin:0">
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/tintly-filters.jpg" alt="Four Tintly filters (none, grayscale, sepia, vignette) on the same scene, device screenshots" loading="lazy" width="1600" height="900"></div>
-        <figcaption class="cap2">Galaxy Z Flip5 · none, grayscale, sepia and vignette on one scene, with the live FPS and frame-time overlay</figcaption>
+        <figcaption class="cap2">Galaxy Z Flip5 · none, grayscale, sepia and vignette on one scene, with the live FPS and frame-time overlay; the buttons show a sample photo through each filter</figcaption>
         <div class="btns" style="margin-top:16px">
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly">GitHub repo →</a>
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/verification/02-compose-engine.md">Verification doc (KO)</a>
@@ -880,7 +880,7 @@
       </figure>
     </div>
     <div class="cards">
-      <div class="tile rv"><p class="k">Engine</p><h3>Filters as data</h3><p>Each filter is a <code>FilterSpec</code> with an id, shader body and validated parameter ranges. A test compares the generated GLSL with the original shaders character by character, so colors can't drift.</p><p class="proof">Zero Android dependencies (Kotlin JVM module) · 38 tests</p></div>
+      <div class="tile rv"><p class="k">Engine</p><h3>Filters as data</h3><p>Each filter is a <code>FilterSpec</code> with an id, shader body and validated parameter ranges. A test compares the generated GLSL with the original shaders character by character, so colors can't drift.</p><p class="proof">Zero Android dependencies (Kotlin JVM module) · 27 tests</p></div>
       <div class="tile rv"><p class="k">Capture</p><h3>Save exactly what you see</h3><p>Compared <code>glReadPixels</code> with ImageCapture plus an offscreen shader, and chose the one that guarantees preview-identical color. Saves to Pictures/Tintly via MediaStore.</p><p class="proof">On device: 1080×1440, orientation and filter color match the screen</p></div>
       <div class="tile rv"><p class="k">Found</p><h3>A crash that only happens on device</h3><p>The JVM accepts an unescaped closing <code>}}</code> in the shader template regex, but Android's ICU regex rejects it and the app crashed on first launch. Escaped it and added it to the regression list.</p><p class="proof">Caught in on-device regression, missed by JVM tests</p></div>
     </div>
