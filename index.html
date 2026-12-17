@@ -469,6 +469,7 @@
       <div class="tile rv"><h3>LMS 재연결을 상태 복구까지</h3><p>소켓·프로필·서버 상태를 분리하고, 네트워크 변화에 맞춰 재가입·전체 상태 재조회.</p><p class="proof">비정상 응답 5종 반복 주입에도 원격 잠금 유지·복구</p></div>
       <div class="tile rv"><h3>QR 사진 전송</h3><p>등록·수신·저장·보고를 단계별로 나누고, 재연결 때 같은 사진 묶음의 중복 처리를 차단.</p><p class="proof">Android 10·13에서 전송 중 강제 단절·재등록 → 중복 저장·중복 안내 없음</p></div>
       <div class="tile rv"><h3>제조사 SDK 무인 설치</h3><p>SMDT SDK 설치 경로 분리, 설치 파일 수명 보호, 재부팅 후 잔여 파일 복구, 업데이트 실패 복구 UX.</p><p class="proof">단위 테스트 383개 · Release 빌드 통과</p></div>
+      <div class="tile rv"><h3>오래된 웹 엔진 걷어내기·APK 경량화</h3><p>공지 화면에만 쓰던 GeckoView 웹 엔진 라이브러리를 제거하고, 공지 이미지를 앱 안에서 표시하도록 교체.</p><p class="proof">운영 APK 350.86 MB → 45.49 MB (약 87% 감소) · 2026.12</p></div>
     </div>
   </div>
 </section>
@@ -810,6 +811,7 @@
       <div class="tile rv"><h3>LMS reconnect with full state recovery</h3><p>Separated socket, profile and server state; rejoin and refetch everything as the network changes.</p><p class="proof">Remote lock held and recovered under 5 kinds of repeated malformed responses</p></div>
       <div class="tile rv"><h3>QR photo transfer</h3><p>Split register, receive, save and report into stages, and blocked duplicate handling of the same photo batch on reconnect.</p><p class="proof">Android 10·13, forced disconnect and re-register mid-transfer → no duplicate saves or notices</p></div>
       <div class="tile rv"><h3>Unattended install via vendor SDK</h3><p>Separate SMDT SDK install path, installer file lifetime protection, leftover cleanup after reboot, and recovery UX for failed updates.</p><p class="proof">383 unit tests · Release build passing</p></div>
+      <div class="tile rv"><h3>Removing a legacy web engine to slim the APK</h3><p>Removed the GeckoView web engine library that only the notice screen used, and switched notice images to display inside the app.</p><p class="proof">Production APK 350.86 MB → 45.49 MB (about 87% smaller) · 2026.12</p></div>
     </div>
   </div>
 </section>
