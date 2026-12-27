@@ -533,7 +533,7 @@
         <dt>출발점</dt><dd>2026.02 채용 과제(3일)</dd>
         <dt>내가 한 일</dt><dd>업무와 같은 방식으로 단계마다 작업지시서와 검증문서를 먼저 쓰고 AI 코딩 에이전트와 구현했습니다. UI를 Jetpack Compose로 전환하고 화면·상태·설정을 Kotlin Multiplatform 공통 모듈로 옮겨, 같은 화면과 필터 6종을 쓰는 iOS 앱까지 만들었습니다.</dd>
         <dt>구조</dt><dd>MVVM + 단방향 데이터 흐름(UDF). 화면은 공통 ViewModel이 내려 주는 상태 하나를 그리기만 합니다. 카메라·GPU·사진 저장처럼 플랫폼 API가 필요한 부분은 공통 인터페이스 뒤에서 Android와 iOS가 각각 구현하고 Koin으로 연결합니다(Ports &amp; Adapters). 그래서 화면과 ViewModel은 카메라 없이 테스트할 수 있습니다.</dd>
-        <dt>검증</dt><dd>테스트 Android·JVM 56개, iOS 시뮬레이터 44개 통과. iPhone 14 Pro에서 필터 6종 모두 30fps, 5분 미리보기 동안 메모리 100~107MB로 일정. Android는 공통 모듈로 옮기기 전후 속도 차이가 없었습니다(Galaxy A32·A8).</dd>
+        <dt>검증</dt><dd>테스트 Android·JVM 60개, iOS 시뮬레이터 49개 통과. iPhone 14 Pro에서 필터 6종 모두 30fps, 5분 미리보기 동안 메모리 100~107MB로 일정. Android는 공통 모듈로 옮기기 전후 속도 차이가 없었습니다(Galaxy A32·A8).</dd>
       </dl>
       <figure class="rv" style="margin:0">
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/tintly-filters.jpg" alt="Tintly 필터 네 가지(원본·흑백·세피아·비네트)를 같은 장면에 적용한 실기기 화면" loading="lazy" width="1600" height="900"></div>
@@ -547,16 +547,27 @@
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly">GitHub 저장소 →</a>
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/architecture.md">아키텍처 문서</a>
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/verification/05-kmp-ios.md">검증문서</a>
+          <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/verification/07-performance.md">성능 측정 문서</a>
         </div>
       </figure>
     </div>
+    <div class="tile rv" style="margin-bottom:14px">
+      <p class="k">Performance</p><h3>촬영할 때 렌더링 스레드를 멈추지 않기</h3>
+      <dl class="story">
+        <dt>문제</dt><dd>셔터를 누르면 렌더링 스레드가 GPU를 기다리며 멈췄습니다. Galaxy A34 약 20ms, iPhone 14 Pro 약 32ms.</dd>
+        <dt>원인</dt><dd>필터가 적용된 픽셀을 다 받을 때까지 기다리는 구조였습니다. 이를 비동기로 바꾼 첫 구현은 A34에서 오히려 느렸습니다. 전후 측정으로 이를 찾아냈고, 렌더링 스레드에 남아 있던 GPU 메모리 복사를 원인으로 봤습니다.</dd>
+        <dt>해결</dt><dd>Android는 PBO와 펜스, iOS는 Metal 완료 콜백으로 결과를 받고, 픽셀 복사는 별도 스레드로 옮겼습니다.</dd>
+        <dt>결과</dt><dd>렌더링 스레드가 멈추는 시간이 A34 약 20ms → 1ms, iPhone 14 Pro 약 32ms → 0.5ms로 줄었습니다(10장 촬영의 중앙값). 화면의 프레임 간격과 사진 저장 시간은 전후 차이가 없었습니다.</dd>
+        <dt>판단</dt><dd>앱 복귀를 빠르게 하려던 Android GL 컨텍스트 유지는 구현해서 재 보니 효과가 없어 되돌렸습니다.</dd>
+      </dl>
+    </div>
     <div class="cards">
-      <div class="tile rv"><p class="k">Engine</p><h3>필터를 데이터로</h3><p>필터를 id·셰이더 본문·파라미터 범위를 가진 <code>FilterSpec</code>으로 정의. 생성된 GLSL을 기존 셰이더와 글자 단위로 비교하는 테스트로 색이 바뀌지 않음을 보장.</p><p class="proof">플랫폼 코드 없는 공통 모듈 · 테스트 29개</p></div>
+      <div class="tile rv"><p class="k">Engine</p><h3>필터를 데이터로</h3><p>필터를 id·셰이더 본문·파라미터 범위를 가진 <code>FilterSpec</code>으로 정의. 생성된 GLSL을 기존 셰이더와 글자 단위로 비교하는 테스트로 색이 바뀌지 않음을 보장.</p><p class="proof">플랫폼 코드 없는 공통 모듈</p></div>
       <div class="tile rv"><p class="k">Capture</p><h3>보이는 그대로 저장</h3><p><code>glReadPixels</code>와 ImageCapture + 오프스크린 셰이더를 비교한 뒤, 미리보기와 같은 색이 보장되는 쪽을 골라 MediaStore Pictures/Tintly에 저장. iOS는 같은 Metal 셰이더로 카메라 해상도(1440×1920) 프레임을 다시 그려 사진 앱에 저장.</p><p class="proof">Android 실기기: 1080×1440, 방향·필터 색이 화면과 일치</p></div>
       <div class="tile rv"><p class="k">Found</p><h3>실기기에서만 나는 크래시</h3><p>셰이더 템플릿 정규식의 닫는 <code>}}</code>를 JVM은 받지만 Android ICU 정규식은 거부해 첫 실행에서 크래시. 이스케이프로 고치고 회귀 항목에 추가.</p><p class="proof">JVM 테스트로는 못 잡은 문제를 실기기 회귀에서 발견</p></div>
       <div class="tile rv"><p class="k">Shader</p><h3>필터는 하나, GPU는 둘</h3><p>셰이더 본문 하나를 OpenGL ES와 Metal 양쪽에서 컴파일하고, GPU 결과를 공통 기준값과 픽셀 단위로 비교하는 테스트를 두 플랫폼에 추가.</p><p class="proof">iPhone 14 Pro·Galaxy A32: 필터 6종 모두 기준값과 최대 1/255 차이</p></div>
       <div class="tile rv"><p class="k">Shared</p><h3>화면까지 공유</h3><p>화면·상태·설정 저장은 공통 모듈에 두고, 카메라·GPU 렌더링·사진 저장은 플랫폼별 인터페이스 뒤로 분리. Hilt는 Koin으로 바꾸고 의존성 연결 테스트로 보완.</p><p class="proof">Android 9~17 실기기 3종(Galaxy A8·A32·A34)에서 동작 확인</p></div>
-      <div class="tile rv"><p class="k">Performance</p><h3>GL 스레드를 막지 않기</h3><p>실시간 필터 썸네일의 동기 <code>glReadPixels</code>가 GL 스레드를 8~15ms 막던 문제를 PBO·펜스 비동기 읽기로 개선. 이후 버튼은 고정 사진을 시작 시 한 번 그리는 방식으로 단순화.</p><p class="proof">Galaxy Z Flip5: 썸네일 1회 평균 1.39ms</p></div>
+      <div class="tile rv"><p class="k">Release</p><h3>앱 크기 84% 줄이기</h3><p>R8 코드·리소스 축소를 적용하고, 축소된 앱에서 의존성 주입·리소스·카메라·저장까지 실기기로 확인.</p><p class="proof">Galaxy A34: APK 12.8MB → 2.0MB, 첫 카메라 프레임 약 0.63초 → 0.55초</p></div>
     </div>
   </div>
 </section>
@@ -884,7 +895,7 @@
         <dt>Starting point</dt><dd>2026.02 hiring assignment (3 days)</dd>
         <dt>What I did</dt><dd>Same workflow as at work: a work order and a verification checklist before each stage, implemented with an AI coding agent. I moved the UI to Jetpack Compose, then moved screens, state and settings into a shared Kotlin Multiplatform module, and built an iOS app with the same screens and six filters.</dd>
         <dt>Architecture</dt><dd>MVVM with unidirectional data flow. The screen only renders a single state from a shared ViewModel. Code that needs platform APIs, such as the camera, GPU and photo saving, sits behind shared interfaces that Android and iOS each implement, wired together with Koin (ports and adapters). That lets the screen and the ViewModel be tested without a camera.</dd>
-        <dt>Verified</dt><dd>56 Android/JVM tests and 44 iOS simulator tests passing. All six filters run at 30 fps on an iPhone 14 Pro, with memory steady at 100–107 MB over a 5-minute preview. Android speed was unchanged by the move to shared code (Galaxy A32 and A8).</dd>
+        <dt>Verified</dt><dd>60 Android/JVM tests and 49 iOS simulator tests passing. All six filters run at 30 fps on an iPhone 14 Pro, with memory steady at 100–107 MB over a 5-minute preview. Android speed was unchanged by the move to shared code (Galaxy A32 and A8).</dd>
       </dl>
       <figure class="rv" style="margin:0">
         <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="assets/tintly-filters.jpg" alt="Four Tintly filters (none, grayscale, sepia, vignette) on the same scene, device screenshots" loading="lazy" width="1600" height="900"></div>
@@ -898,16 +909,27 @@
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly">GitHub repo →</a>
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/architecture.md">Architecture doc (KO)</a>
           <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/verification/05-kmp-ios.md">Verification doc (KO)</a>
+          <a class="btn ghost" href="https://github.com/Anthony-Jo/tintly/blob/main/docs/verification/07-performance.md">Performance doc (KO)</a>
         </div>
       </figure>
     </div>
+    <div class="tile rv" style="margin-bottom:14px">
+      <p class="k">Performance</p><h3>Keeping the render thread free during capture</h3>
+      <dl class="story">
+        <dt>Problem</dt><dd>Pressing the shutter stalled the render thread while it waited for the GPU: about 20 ms on a Galaxy A34 and 32 ms on an iPhone 14 Pro.</dd>
+        <dt>Cause</dt><dd>The thread waited until every filtered pixel had arrived. My first async version was actually slower on the A34. Before-and-after measurements exposed that, and the likely cause was the GPU memory copy still running on the render thread.</dd>
+        <dt>Fix</dt><dd>Android now uses a PBO and a fence, iOS a Metal completion handler, and the pixel copy runs on a separate thread.</dd>
+        <dt>Result</dt><dd>The stall dropped from about 20 ms to 1 ms on the A34 and from about 32 ms to 0.5 ms on the iPhone 14 Pro (median of 10 shots). On-screen frame intervals and photo save time did not change.</dd>
+        <dt>Decision</dt><dd>I also tried keeping the Android GL context alive to speed up returning to the app. It made no measurable difference, so I reverted it.</dd>
+      </dl>
+    </div>
     <div class="cards">
-      <div class="tile rv"><p class="k">Engine</p><h3>Filters as data</h3><p>Each filter is a <code>FilterSpec</code> with an id, shader body and validated parameter ranges. A test compares the generated GLSL with the original shaders character by character, so colors can't drift.</p><p class="proof">Shared module with no platform code · 29 tests</p></div>
+      <div class="tile rv"><p class="k">Engine</p><h3>Filters as data</h3><p>Each filter is a <code>FilterSpec</code> with an id, shader body and validated parameter ranges. A test compares the generated GLSL with the original shaders character by character, so colors can't drift.</p><p class="proof">Shared module with no platform code</p></div>
       <div class="tile rv"><p class="k">Capture</p><h3>Save exactly what you see</h3><p>Compared <code>glReadPixels</code> with ImageCapture plus an offscreen shader, and chose the one that guarantees preview-identical color. Saves to Pictures/Tintly via MediaStore. On iOS, the same Metal shader redraws a full camera-resolution frame (1440×1920) and saves it to Photos.</p><p class="proof">On an Android device: 1080×1440, orientation and filter color match the screen</p></div>
       <div class="tile rv"><p class="k">Found</p><h3>A crash that only happens on device</h3><p>The JVM accepts an unescaped closing <code>}}</code> in the shader template regex, but Android's ICU regex rejects it and the app crashed on first launch. Escaped it and added it to the regression list.</p><p class="proof">Caught in on-device regression, missed by JVM tests</p></div>
       <div class="tile rv"><p class="k">Shader</p><h3>One filter, two GPUs</h3><p>One shader body compiles for both OpenGL ES and Metal. Tests on both platforms compare the GPU output with shared reference values, pixel by pixel.</p><p class="proof">iPhone 14 Pro and Galaxy A32: all six filters within 1/255 of the reference</p></div>
       <div class="tile rv"><p class="k">Shared</p><h3>Shared up to the UI</h3><p>Screens, state and settings live in the shared module; the camera, GPU rendering and photo saving sit behind platform interfaces. Replaced Hilt with Koin and added a test that checks the dependency graph.</p><p class="proof">Checked on three devices, Android 9 to 17 (Galaxy A8, A32, A34)</p></div>
-      <div class="tile rv"><p class="k">Performance</p><h3>Keeping the GL thread free</h3><p>Synchronous <code>glReadPixels</code> for live filter thumbnails blocked the GL thread for 8–15 ms, so I moved it to async PBO + fence readback. The buttons were later simplified to one bundled photo drawn once at startup.</p><p class="proof">Galaxy Z Flip5: 1.39 ms on average per thumbnail update</p></div>
+      <div class="tile rv"><p class="k">Release</p><h3>An 84% smaller app</h3><p>Turned on R8 code and resource shrinking, then checked dependency injection, resources, camera and saving on a real device.</p><p class="proof">Galaxy A34: APK 12.8 MB → 2.0 MB, first camera frame about 0.63 s → 0.55 s</p></div>
     </div>
   </div>
 </section>
